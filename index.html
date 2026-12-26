@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mikey Games</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,sans-serif;background:#14132b;color:#f4f2ff}
+  header{text-align:center;padding:48px 16px 24px}
+  h1{margin:0;font-size:56px;color:#ffcc4d;letter-spacing:2px}
+  header p{color:#b9b5dd}
+  main{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));max-width:900px;margin:auto;padding:16px}
+  article{background:#22204a;border-radius:16px;overflow:hidden}
+  .cover{height:140px;display:grid;place-items:center;font-size:56px;background:#342f73;background-size:cover;background-position:center}
+  .info{padding:16px}
+  h2{margin:0 0 8px;font-size:20px}
+  .info p{margin:0 0 16px;color:#b9b5dd}
+  .btn{display:block;text-align:center;padding:12px;border-radius:10px;background:#ffcc4d;color:#14132b;font-weight:bold;text-decoration:none}
+  .soon{background:#3b3870;color:#b9b5dd}
+  footer{text-align:center;padding:32px;color:#8c88b8}
+</style>
+</head>
+<body>
+<header>
+  <h1 dir="ltr">Mikey</h1>
+  <p>ألعابي في مكان واحد</p>
+</header>
+<main id="games"></main>
+<footer>© <span id="year"></span> Mikey</footer>
+
+<script>
+// لإضافة لعبة: انسخ سطراً وعدّل بياناته
+// link: رابط اللعبة أو ملف التحميل، اتركه فارغاً لتظهر "قريباً"
+// image: اسم صورة الغلاف (اختياري)
+const games = [
+  { name: "لعبتي الأولى", about: "وصف قصير للعبة.", icon: "🎮", image: "", link: "" },
+  { name: "لعبتي الثانية", about: "وصف قصير للعبة.", icon: "🚀", image: "", link: "" },
+  { name: "لعبتي الثالثة", about: "وصف قصير للعبة.", icon: "🧩", image: "", link: "" },
+];
+
+const list = document.getElementById("games");
+for (const g of games) {
+  const card = document.createElement("article");
+  card.innerHTML = `
+    <div class="cover">${g.image ? "" : g.icon}</div>
+    <div class="info">
+      <h2>${g.name}</h2>
+      <p>${g.about}</p>
+      ${g.link ? `<a class="btn" href="${g.link}">العب / حمّل</a>` : `<span class="btn soon">قريباً</span>`}
+    </div>`;
+  if (g.image) card.querySelector(".cover").style.backgroundImage = `url("${g.image}")`;
+  list.appendChild(card);
+}
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
